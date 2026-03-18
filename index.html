@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Criptografia</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+.container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    width: 350px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+textarea {
+    width: 100%;
+    height: 80px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    resize: none;
+    outline: none;
+    font-size: 14px;
+}
+
+textarea:focus {
+    border-color: #667eea;
+}
+
+.buttons {
+    margin-top: 15px;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    margin: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.cript {
+    background: #667eea;
+    color: #fff;
+}
+
+.descript {
+    background: #764ba2;
+    color: #fff;
+}
+
+button:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+.resultado {
+    margin-top: 20px;
+    background: #f4f4f4;
+    padding: 10px;
+    border-radius: 10px;
+    min-height: 40px;
+    word-wrap: break-word;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>🔐 Criptografia</h2>
+
+    <textarea id="texto" placeholder="Digite aqui..."></textarea>
+
+    <div class="buttons">
+        <button class="cript" onclick="criptografar()">Criptografar</button>
+        <button class="descript" onclick="descriptografar()">Descriptografar</button>
+    </div>
+
+    <div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+// Mapa fixo
+const mapa = {
+A: 12, B: 5, C: 23, D: 1, E: 19, F: 7, G: 14, H: 3, I: 9,
+J: 20, K: 11, L: 25, M: 2, N: 18, O: 6, P: 24, Q: 8, R: 15,
+S: 4, T: 21, U: 10, V: 16, W: 22, X: 13, Y: 26, Z: 17
+};
+
+// Reverso
+let mapaReverso = {};
+for (let letra in mapa) {
+    mapaReverso[mapa[letra]] = letra;
+}
+
+// Criptografar
+function criptografar() {
+    let texto = document.getElementById("texto").value.toUpperCase();
+    let resultado = [];
+
+    for (let char of texto) {
+        if (mapa[char]) {
+            resultado.push(mapa[char]);
+        } else {
+            resultado.push(char);
+        }
+    }
+
+    document.getElementById("resultado").innerText = resultado.join(" ");
+}
+
+// Descriptografar
+function descriptografar() {
+    let texto = document.getElementById("texto").value.split(" ");
+    let resultado = "";
+
+    for (let item of texto) {
+        if (mapaReverso[item]) {
+            resultado += mapaReverso[item];
+        } else {
+            resultado += item;
+        }
+    }
+
+    document.getElementById("resultado").innerText = resultado;
+}
+</script>
+
+</body>
+</html>
